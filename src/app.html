@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    映前 · Foyer
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #111418;
+      color: #f2eee5;
+      font:
+        15px/1.6 "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+      --gold: #ffce90;
+      --muted: #a2a7ac;
+      --line: #30353a;
+    }
+    main,
+    header {
+      width: min(1184px, 92%);
+      margin: auto;
+    }
+    header,
+    nav,
+    .row,
+    .actions,
+    .split,
+    .tools,
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header {
+      height: 92px;
+      gap: 40px;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .brand i,
+    .mini {
+      font: 600 11px/1.4 Arial;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+    .brand b {
+      display: block;
+      width: 27px;
+      height: 28px;
+      border: 3px solid var(--gold);
+      border-right: 0;
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 12%,
+        18% 12%,
+        18% 42%,
+        78% 42%,
+        78% 55%,
+        18% 55%,
+        18% 100%,
+        0 100%
+      );
+      background: var(--gold);
+      transform: skew(-13deg);
+    }
+    nav {
+      height: 100%;
+      gap: 23px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    a {
+      cursor: pointer;
+      transition:
+        background 0.15s,
+        color 0.15s;
+    }
+    button {
+      border: 0;
+      padding: 10px 17px;
+      border-radius: 9px;
+      background: #ffffff0e;
+      white-space: nowrap;
+    }
+    button:hover,
+    .item:hover {
+      background: #ffffff18;
+    }
+    button:disabled {
+      opacity: 0.46;
+      cursor: wait;
+    }
+    nav button,
+    .link {
+      color: var(--muted);
+      background: none;
+      padding: 8px 0;
+    }
+    nav button {
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav button.on {
+      border-color: var(--gold);
+      color: #fff;
+    }
+    nav button:hover,
+    .link:hover {
+      color: var(--gold);
+      background: none;
+    }
+    .tools {
+      margin-left: auto;
+    }
+    button.primary {
+      background: var(--gold);
+      color: #201911;
+      font-weight: 650;
+    }
+    .primary:hover {
+      background: #ffdead;
+    }
+    .hero {
+      border-radius: 20px;
+      min-height: 353px;
+      position: relative;
+      overflow: hidden;
+      background: #1b242a;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, #171e24 0%, #171e24e6 28%, #171e2480 47%, transparent 72%),
+        linear-gradient(0deg, #0d161e66, transparent 60%);
+    }
+    #scene {
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .intro {
+      padding: 44px 5%;
+      max-width: 70%;
+    }
+    h1 {
+      font:
+        700 48px/1.22 "Noto Serif CJK SC",
+        SimSun,
+        serif;
+      letter-spacing: 2px;
+      margin: 18px 0 10px;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .summary {
+      color: #e4e3dd;
+      max-width: 475px;
+      font-size: 15px;
+      margin: 9px 0 26px;
+    }
+    .actions {
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .actions button {
+      background: #12171d99;
+      border: 1px solid #ffffff40;
+      padding: 11px 20px;
+      backdrop-filter: blur(8px);
+    }
+    .actions .primary {
+      background: var(--gold);
+      padding: 11px 25px;
+      border-color: transparent;
+    }
+    .actions .primary:hover {
+      background: #ffdead;
+    }
+    .split {
+      justify-content: space-between;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 16px 0 8px;
+    }
+    .filters {
+      margin: 34px 0 15px;
+      flex-wrap: wrap;
+    }
+    .search {
+      display: flex;
+      gap: 8px;
+      flex: 0 1 440px;
+    }
+    .search input {
+      background: #1c2025;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      padding: 17px 12px;
+      gap: 18px;
+      border-top: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .item.active {
+      background: #ffce9009;
+    }
+    .item.active .number {
+      color: var(--gold);
+    }
+    .number {
+      color: #888e96;
+      font: 13px monospace;
+      letter-spacing: 1px;
+    }
+    .title {
+      font-weight: 600;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+    .sub,
+    .muted,
+    small {
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .grow {
+      min-width: 0;
+      flex: 1;
+    }
+    .sub {
+      max-width: 600px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .item .light {
+      font-size: 13px;
+      color: #d7cfbf;
+      background: #ffffff09;
+      padding: 3px 11px;
+      border-radius: 6px;
+    }
+    .item button {
+      padding: 8px 15px;
+      font-size: 14px;
+    }
+    .foot {
+      padding: 24px 0;
+      color: #94999f;
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 10px;
+      background: #88d7b3;
+      margin-right: 8px;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 0;
+      color: #bcc2c7;
+    }
+    dialog {
+      width: min(540px, 94vw);
+      color: inherit;
+      background: #1b1f24;
+      border: 1px solid #45494a;
+      border-radius: 18px;
+      padding: 25px;
+      max-height: 88vh;
+      box-shadow: 0 30px 100px #0008;
+    }
+    dialog::backdrop {
+      background: #05070ace;
+      backdrop-filter: blur(6px);
+    }
+    dialog h2 {
+      overflow-wrap: anywhere;
+    }
+    dialog .split {
+      margin-bottom: 16px;
+    }
+    dialog .row {
+      margin: 12px 0;
+    }
+    dialog button {
+      padding: 10px 14px;
+    }
+    label {
+      font-size: 14px;
+      margin: 15px 0 6px;
+      display: block;
+      color: #d6d7d7;
+    }
+    input,
+    select {
+      width: 100%;
+      min-width: 0;
+      background: #101418;
+      border: 1px solid #373e44;
+      padding: 10px 13px;
+      border-radius: 8px;
+      outline: none;
+    }
+    input:focus,
+    select:focus {
+      border-color: var(--gold);
+    }
+    input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--gold);
+    }
+    .wide {
+      width: 100%;
+      margin-top: 16px;
+    }
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    article {
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    summary {
+      cursor: pointer;
+      color: #ddd5c8;
+    }
+    details {
+      margin-top: 18px;
+    }
+    progress {
+      width: 100%;
+      height: 6px;
+      accent-color: var(--gold);
+    }
+    #toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fbdfbb;
+      color: #291e14;
+      border-radius: 10px;
+      padding: 13px 20px;
+      box-shadow: 0 10px 45px #000b;
+      max-width: 90%;
+      overflow-wrap: anywhere;
+      z-index: 10;
+    }
+    #error {
+      color: #ffc4a1;
+      overflow-wrap: anywhere;
+    }
+    .danger {
+      color: #ffab99;
+    }
+    .mono {
+      font-family: Consolas, monospace;
+    }
+    .link {
+      font-size: 14px;
+    }
+    .actions button:hover {
+      border-color: var(--gold);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 850px) {
+      header {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 8px;
+        padding: 16px 0;
+      }
+      nav {
+        order: 4;
+        width: 100%;
+        gap: 21px;
+      }
+      h1 {
+        font-size: 36px;
+      }
+      .intro {
+        max-width: 98%;
+        padding: 30px 6%;
+      }
+      .hero:before {
+        background: linear-gradient(90deg, #171e24ec, #171e2433);
+      }
+      .actions button {
+        padding: 10px 13px;
+      }
+      .item {
+        gap: 10px;
+        padding: 13px 4px;
+      }
+      .light,
+      .number,
+      .brand i {
+        display: none;
+      }
+      .filters {
+        margin-top: 23px;
+      }
+      .search {
+        flex-basis: 100%;
+      }
+      .sub {
+        max-width: 44vw;
+      }
+      .title {
+        font-size: 15px;
+      }
+      .tools button {
+        padding: 8px 11px;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand"><b></b>映前<i>FOYER</i></div>
+    <nav id="nav"></nav>
+    <div class="tools">
+      <button onclick="prefs()">偏好设置</button><button onclick="add()">＋ 添加影片</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <svg
+        id="scene"
+        viewBox="0 0 1180 360"
+        preserveAspectRatio="xMaxYMid slice"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="sky" x2=".13" y2="1">
+            <stop stop-color="#23455b" />
+            <stop offset=".47" stop-color="#bd7861" />
+            <stop offset=".74" stop-color="#ffbd75" />
+            <stop offset="1" stop-color="#623c39" />
+          </linearGradient>
+          <pattern id="arch" width="88" height="150" patternUnits="userSpaceOnUse" y="246">
+            <path fill="#111b24" d="M0 0H88V150H81V55A37 37 0 0 0 7 55V150H0Z" />
+          </pattern>
+          <pattern id="windows" width="13" height="12" patternUnits="userSpaceOnUse">
+            <rect x="2" y="1" width="8" height="7" fill="#ffcf87" />
+          </pattern>
+          <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+          <g id="car">
+            <rect width="96" height="21" rx="2" fill="#14222b" />
+            <path d="M-3 0H99M0 20H105" stroke="#111c24" stroke-width="4" />
+            <path fill="url(#windows)" d="M6 4h84v9H6Z" />
+            <circle cx="13" cy="23" r="4" />
+            <circle cx="82" cy="23" r="4" />
+          </g>
+        </defs>
+        <rect width="1180" height="360" fill="url(#sky)" />
+        <circle cx="923" cy="142" r="95" fill="#ffda93" />
+        <g fill="#ffdeb7" opacity=".43">
+          <path
+            d="M548 122l152-6 64 9 137 6-321-3ZM823 97l203-7 109 4 45 7-216 2ZM881 167l190-5-48 7-154 2Z"
+          />
+        </g>
+        <path
+          fill="#915858"
+          d="M270 220L550 109 711 180 764 160 832 199 912 163 946 175 1077 115 1180 153V360H270Z"
+        />
+        <path
+          fill="#594458"
+          d="M210 146L616 167 687 200 754 186 820 214 957 190 1042 136 1077 148 1180 94V360H210Z"
+        />
+        <path
+          fill="#2b3745"
+          d="M188 172L513 125 663 207 748 228 867 257 984 232 1034 207 1102 189 1180 148V360H188Z"
+        />
+        <path fill="#be8065" d="M680 349L826 265 941 261 887 278 981 296 901 309 1068 360Z" />
+        <path fill="url(#arch)" d="M389 246H1180V360H389Z" />
+        <path d="M388 245H1180" stroke="#111b24" stroke-width="6" />
+        <g transform="translate(618 215)">
+          <use href="#car" />
+          <use href="#car" x="102" />
+          <use href="#car" x="204" />
+          <path
+            fill="#0d1921"
+            d="M302 21V0H348V7H356V-5H384V8H400V4H412V8H431V-5H427V-10H446V-5H443V9H450V18L458 26H447L441 22H300Z"
+          />
+          <path fill="#ffcc8b" d="M361 0h8v8h-8zm11 0h7v8h-7zm78 10h4v4h-4Z" />
+          <circle cx="373" cy="18" r="9" />
+          <circle cx="396" cy="18" r="9" />
+          <circle cx="419" cy="18" r="9" />
+        </g>
+        <path
+          fill="#433843"
+          opacity=".8"
+          d="M1054 203q-6-10-33-9t-40-9q-42 4-60-6-32 2-52-8-59 2-87-17 58 8 77 6 28-8 63 6 24-3 56 8 21-5 38 9 39 1 38 20"
+        />
+        <path
+          fill="#0e1921"
+          d="M0 160L431 143 589 184 653 241 730 269 818 335 864 360H0ZM950 360L1059 316 1109 235 1180 187V360Z"
+        />
+        <g stroke="#272a35" fill="none" stroke-width="2">
+          <path d="M739 74q8-2 13 6 6-7 15-4M790 54q6-1 9 4 4-6 12-4M764 98q5 0 9 5 6-5 11-4" />
+        </g>
+        <rect width="100%" height="100%" filter="url(#grain)" opacity=".12" />
+      </svg>
+      <div class="intro" id="focus"></div>
+    </section>
+    <div class="split filters">
+      <h2 id="heading"></h2>
+      <div class="search">
+        <input type="search" id="q" aria-label="搜索片名" placeholder="输入片名，查本地或在线片源" /><button
+          onclick="online()"
+        >
+          搜馆藏
+        </button>
+      </div>
+    </div>
+    <div id="elsewhere" class="row" style="flex-wrap: wrap; margin: 12px 0; font-size: 14px" hidden></div>
+    <div id="list"></div>
+    <div class="foot split">
+      <span id="status"></span><button class="link" onclick="add()">添加文件夹或视频直链 ↗</button>
+    </div>
+  </main>
+  <dialog id="modal">
+    <div class="split">
+      <h2 id="mt"></h2>
+      <button onclick="closeBox()" aria-label="关闭">✕</button>
+    </div>
+    <div id="body"></div>
+    <p id="error"></p>
+  </dialog>
+  <div id="toast" hidden></div>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        ),
+      url = encodeURIComponent,
+      box = $("modal");
+    const picks = [
+      ["将军号", "The General", "1926", "TheGeneral720p1926", "一列被劫走的火车，一场横穿战线的追逐。"],
+      ["女友礼拜五", "His Girl Friday", "1940", "his_girl_friday", "她来报社辞行，偏偏赶上了头条新闻。"],
+      [
+        "活死人之夜",
+        "Night of the Living Dead",
+        "1968",
+        "night_of_the_living_dead",
+        "夜色降临，陌生人在农舍里筑起防线。",
+      ],
+    ].map(([Title, En, Year, ID, Desc]) => ({ Title, En, Year, ID, Desc, Src: "ia:" + ID }));
+    const key = location.hash.slice(1) || sessionStorage.foyer;
+    sessionStorage.foyer = key;
+    history.replaceState(null, "", "/");
+    let db = { Films: [], Config: {} },
+      selected,
+      items = [],
+      jobs = [],
+      results = [],
+      tab = 0,
+      searching = false,
+      timer,
+      playing = false,
+      epoch = 0,
+      query = "",
+      loading = false;
+    const names = ["放映厅", "我的片库", "想看", "下载"];
+    async function api(Op, opts = {}) {
+      const res = await fetch("/api", {
+        method: "POST",
+        headers: { "X-Foyer": key, "Content-Type": "application/json" },
+        body: JSON.stringify({ Op, ...opts }),
+      }).catch(() => {
+        throw Error("映前已退出，请重新打开 Foyer.exe");
+      });
+      if (res.status === 403) throw Error("本次会话失效，请重新打开映前");
+      const data = await res.json();
+      if (!res.ok) throw Error(data.error);
+      return data;
+    }
+    function say(s) {
+      if (box.open) {
+        $("error").textContent = s;
+        return;
+      }
+      clearTimeout(timer);
+      $("toast").textContent = s;
+      $("toast").hidden = false;
+      timer = setTimeout(() => ($("toast").hidden = true), 3800);
+    }
+    window.onunhandledrejection = (e) => {
+      say(e.reason.message || "操作失败");
+      e.preventDefault();
+    };
+    function dialog(title, html) {
+      $("mt").textContent = title;
+      $("body").innerHTML = html;
+      $("error").textContent = "";
+      if (!box.open) box.showModal();
+    }
+    function closeBox() {
+      box.close();
+      $("body").innerHTML = "";
+    }
+    function latest(f) {
+      return db.Films.find((x) => x.Src === f.Src) || f;
+    }
+    function art(f) {
+      return picks.find((p) => p.Src === f.Src) || {};
+    }
+    function kind(f) {
+      return f.Local
+        ? "已下载"
+        : f.ID
+          ? "互联网档案馆"
+          : f.Src.startsWith("https:")
+            ? "视频直链"
+            : "本地文件";
+    }
+    function mb(v) {
+      return v > 0
+        ? v > 1073741824
+          ? (v / 1073741824).toFixed(2) + " GB"
+          : (v / 1048576).toFixed(1) + " MB"
+        : "";
+    }
+    function action(t, fn, cl = "") {
+      return '<button class="' + cl + '" onclick="' + esc(fn) + '">' + t + "</button>";
+    }
+    function view(n) {
+      loading = false;
+      tab = n;
+      query = "";
+      $("q").value = "";
+      searching = false;
+      epoch++;
+      render();
+    }
+    function focusOn(f) {
+      selected = latest(f);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function platforms(txt) {
+      const v = url(txt);
+      return [
+        ["腾讯视频", "https://v.qq.com/x/search/?q="],
+        ["爱奇艺", "https://so.iqiyi.com/so/q_"],
+        ["优酷", "https://so.youku.com/search_video/q_"],
+        ["哔哩哔哩", "https://search.bilibili.com/all?keyword="],
+      ]
+        .map(([n, base]) => '<a href="' + base + v + '" target="_blank" rel="noreferrer">' + n + " ↗</a>")
+        .join(" ");
+    }
+    function render() {
+      const films = db.Films.slice().sort((a, b) => b.Played - a.Played);
+      selected = latest(selected || films[0] || picks[0]);
+      const f = selected,
+        p = art(f),
+        stream = f.ID || f.Src.startsWith("https:");
+      $("nav").innerHTML = names
+        .map((s, i) =>
+          action(
+            s + (i === 3 && jobs.some((j) => j.Status === "running") ? " •" : ""),
+            "view(" + i + ")",
+            i === tab && !searching ? "on" : "",
+          ),
+        )
+        .join("");
+      $("focus").innerHTML =
+        '<div class="mini">' +
+        (f.Played ? "LAST PLAYED" : p.En ? "CINEMA CLASSICS" : "NOW SELECTED") +
+        "</div><h1>" +
+        esc(f.Title) +
+        '</h1><div class="summary">' +
+        esc([p.En, f.Year, kind(f)].filter(Boolean).join("　·　")) +
+        (p.Desc ? "<br>" + esc(p.Desc) : "") +
+        '</div><div class="actions">' +
+        action(playing ? "正在准备…" : "▶　播放", "play(selected)", "primary") +
+        action("版本与字幕", "optionsFor()") +
+        action("影评", "reviews()") +
+        action(f.Star ? "✓ 想看" : "＋ 想看", "star()") +
+        (stream && !f.Local ? action("下载", "download()") : "") +
+        "</div>";
+      $("status").innerHTML = db.Config.Player
+        ? '<i class="dot"></i>PotPlayer 已定位'
+        : '<button class="link" onclick="prefs()">设置 PotPlayer 路径 ↗</button>';
+      $("heading").textContent = searching
+        ? "馆藏搜索 · " + query
+        : tab === 0
+          ? films.length
+            ? "最近添加与播放"
+            : "经典放映"
+          : names[tab];
+      const term = $("q").value.trim();
+      $("elsewhere").hidden = !term || tab === 3;
+      $("elsewhere").innerHTML = term ? "<small>在平台内搜索</small>" + platforms(term) : "";
+      if (tab === 3 && !searching) {
+        renderJobs();
+        return;
+      }
+      const text = $("q").value.trim().toLowerCase();
+      const unique = new Map();
+      for (let a of searching
+        ? results
+        : tab === 0
+          ? [...films, ...picks]
+          : tab === 2
+            ? films.filter((x) => x.Star)
+            : films) {
+        const t = latest(a);
+        if (searching || [t.Title, art(t).En, t.Year].join(" ").toLowerCase().includes(text))
+          unique.set(t.Src, t);
+      }
+      items = Array.from(unique.values());
+      $("list").innerHTML =
+        items
+          .map(
+            (a, i) =>
+              '<div class="item ' +
+              (a.Src === f.Src ? "active" : "") +
+              '" tabindex="0" role="group" onclick="focusOn(items[' +
+              i +
+              "])\" onkeydown=\"if(event.key==='Enter'&&event.target===this)focusOn(items[" +
+              i +
+              '])"><span class="number">' +
+              String(i + 1).padStart(2, "0") +
+              '</span><div class="grow"><div class="title">' +
+              esc(a.Title) +
+              (a.Star ? "　<small>★</small>" : "") +
+              '</div><div class="sub">' +
+              esc(
+                [
+                  art(a).En,
+                  a.Year,
+                  a.Played ? "上次打开 " + new Date(a.Played).toLocaleDateString() : null,
+                  a.ID
+                    ? !art(a).En
+                      ? a.ID
+                      : null
+                    : a.Src.startsWith("https:")
+                      ? new URL(a.Src).hostname
+                      : a.Src,
+                ]
+                  .filter(Boolean)
+                  .join("  ·  "),
+              ) +
+              '</div></div><span class="light">' +
+              kind(a) +
+              "</span>" +
+              action("▶ 播放", "event.stopPropagation();play(items[" + i + "])") +
+              "</div>",
+          )
+          .join("") ||
+        '<div class="empty">' +
+          (loading
+            ? "正在查询 Internet Archive…"
+            : searching
+              ? "未找到长片，试试英文原名或添加自己的片源。"
+              : tab === 2
+                ? "点「＋ 想看」收藏一部电影。"
+                : "没有匹配的影片。可添加本地影片或搜索馆藏。") +
+          "</div>";
+    }
+    async function refresh() {
+      db = await api("state");
+      render();
+    }
+    async function online() {
+      const q = $("q").value.trim();
+      if (!q) {
+        $("q").focus();
+        say("输入片名后再搜索，馆藏以英文片名为主");
+        return;
+      }
+      let id = ++epoch;
+      searching = true;
+      loading = true;
+      query = q;
+      results = [];
+      render();
+      try {
+        const found = await api("search", { Text: picks.find((p) => p.Title === q)?.En || q });
+        if (epoch === id) results = found;
+      } catch (e) {
+        if (epoch === id) {
+          searching = false;
+          say(e.message);
+        }
+      } finally {
+        if (epoch === id) {
+          loading = false;
+          render();
+        }
+      }
+    }
+    $("q").oninput = () => {
+      epoch++;
+      loading = false;
+      searching = false;
+      if (tab === 3) tab = 1;
+      render();
+    };
+    $("q").onkeydown = (e) => {
+      if (e.key === "Enter" && !e.isComposing) online();
+    };
+    async function pick(Mode, id) {
+      const s = await api("pick", { Mode });
+      if (s && id) $(id).value = s;
+      return s;
+    }
+    function field(id, title, value = "", hint = "", mode = "") {
+      return (
+        '<label for="' +
+        id +
+        '">' +
+        title +
+        '</label><div class="row"><input id="' +
+        id +
+        '" autocomplete="off" value="' +
+        esc(value) +
+        '" placeholder="' +
+        esc(hint) +
+        '">' +
+        (mode ? action("浏览…", "pick(\'" + mode + "\',\'" + id + "\')") : "") +
+        "</div>"
+      );
+    }
+    function add() {
+      dialog(
+        "添加影片",
+        '<div class="row">' +
+          action("本地文件", "openLocal()") +
+          action("扫描文件夹", "folder()") +
+          '</div><p class="muted">只导入路径，保留原文件。可一次扫描 5,000 部影片。</p>' +
+          field("src", "或粘贴视频链接 / 文件路径", "", "https://…/movie.mp4") +
+          field("name", "片名（可选）", "", "从文件名识别") +
+          action("加入片库", "submitMovie()", "primary wide"),
+      );
+      $("src").onkeydown = (e) => {
+        if (e.key === "Enter") submitMovie();
+      };
+    }
+    async function openLocal() {
+      const s = await pick("file", "src");
+      if (s) await submitMovie();
+    }
+    async function submitMovie() {
+      const f = await api("add", { Film: { Title: $("name").value, Src: $("src").value } });
+      selected = f;
+      closeBox();
+      view(1);
+      await refresh();
+    }
+    async function folder() {
+      const s = await pick("folder");
+      if (!s) return;
+      say("正在扫描…");
+      const n = await api("folder", { Text: s });
+      closeBox();
+      view(1);
+      await refresh();
+      if (n && items.length) focusOn(items[0]);
+      say("已添加 " + n + " 部影片");
+    }
+    async function star() {
+      selected = await api("star", { Film: selected });
+      await refresh();
+    }
+    async function play(f, Seek = "") {
+      if (playing) return;
+      selected = latest(f);
+      if (!db.Config.Player) {
+        render();
+        prefs(true, Seek);
+        return;
+      }
+      playing = true;
+      render();
+      say("正在准备 " + selected.Title + "…");
+      try {
+        say(await api("play", { Film: selected, Seek }));
+        await refresh();
+      } finally {
+        playing = false;
+        render();
+      }
+    }
+    function choices(id, label, pairs, val) {
+      return (
+        '<label for="' +
+        id +
+        '">' +
+        label +
+        '</label><select id="' +
+        id +
+        '">' +
+        pairs
+          .map(
+            ([s, v]) =>
+              '<option value="' + esc(s) + '" ' + (s === val ? "selected" : "") + ">" + esc(v) + "</option>",
+          )
+          .join("") +
+        "</select>"
+      );
+    }
+    function prefs(resume = false, seek = "") {
+      const c = db.Config;
+      dialog(
+        "偏好设置",
+        (resume ? "<p>第一次播放，请定位 PotPlayer。保存后继续播放。</p>" : "") +
+          field("player", "PotPlayer 程序", c.Player, "PotPlayerMini64.exe", "player") +
+          field("dir", "下载到", c.Folder, "", "dir") +
+          choices(
+            "lang",
+            "外挂字幕优先级",
+            [
+              ["zh", "简体中文"],
+              ["tw", "繁体中文"],
+              ["dual", "中英双语"],
+              ["en", "英文"],
+              ["off", "交给播放器"],
+            ],
+            c.Lang,
+          ) +
+          choices(
+            "quality",
+            "在线版本",
+            [
+              ["balanced", "优先 MP4，再按分辨率"],
+              ["best", "优先高分辨率"],
+              ["small", "优先小文件"],
+            ],
+            c.Quality,
+          ) +
+          '<details><summary>PotPlayer 预设与窗口</summary><p class="muted">填写播放器里已有的配置名。夜间覆盖 4K，其他情况用默认配置。留空沿用播放器设置。</p>' +
+          field("profile", "默认配置", c.Profile) +
+          field("uhd", "文件名含 4K / UHD / 2160p", c.UHD) +
+          field("night", "夜间 22:00 – 07:00", c.Night) +
+          '<label><input type="checkbox" id="new" ' +
+          (c.New ? "checked" : "") +
+          "> 每次用新窗口播放</label></details>" +
+          action(resume ? "保存并播放" : "保存", "savePrefs()", "primary wide"),
+      );
+      window.savePrefs = async () => {
+        let c = {};
+        for (const k of ["Player", "Folder", "Lang", "Quality", "Profile", "UHD", "Night"])
+          c[k] = $(k === "Folder" ? "dir" : k.toLowerCase())
+            .value.trim()
+            .replace(/^"|"$/g, "");
+        c.New = $("new").checked;
+        if (resume && !c.Player) throw Error("请选择播放器");
+        await api("config", { Config: c });
+        closeBox();
+        await refresh();
+        if (resume) play(selected, seek);
+        else say("偏好已保存");
+      };
+    }
+    function links(f) {
+      let title =
+          f.Title.replace(/[ ._\[(]+(?:19\d\d|20\d\d|2160p|1080p|720p|hdtv|bluray|web-dl)\b.*/i, "")
+            .replace(/[._]+/g, " ")
+            .trim() || f.Title,
+        q = url(title),
+        en = url(art(f).En || title);
+      return (
+        '<div class="row"><a href="https://search.douban.com/movie/subject_search?search_text=' +
+        q +
+        '" target="_blank" rel="noreferrer">豆瓣找影评 ↗</a><a href="https://letterboxd.com/search/' +
+        en +
+        '/" target="_blank" rel="noreferrer">Letterboxd ↗</a>' +
+        (f.ID
+          ? '<a target="_blank" rel="noreferrer" href="https://archive.org/details/' +
+            url(f.ID) +
+            '">原条目 ↗</a>'
+          : "") +
+        "</div>"
+      );
+    }
+    let serial = 0;
+    async function reviews() {
+      let id = ++serial,
+        f = selected;
+      dialog(
+        "影评 · " + f.Title,
+        links(f) +
+          '<div id="reviews">' +
+          (f.ID ? "正在读取馆藏评论…" : '<p class="muted">本地影片和直链可在上方社区按片名查找影评。</p>') +
+          "</div>",
+      );
+      if (!f.ID) return;
+      try {
+        const d = await api("detail", { Film: f });
+        if (id !== serial || !$("reviews")) return;
+        $("reviews").innerHTML = d.Reviews?.length
+          ? "<details><summary>展开 " +
+            d.Reviews.length +
+            " 条 Internet Archive 评论（可能含剧透）</summary>" +
+            d.Reviews.map(
+              (r) =>
+                "<article><small>" +
+                esc(r.Author) +
+                "</small><h3>" +
+                esc(r.Title) +
+                "</h3>" +
+                esc(r.Text) +
+                "</article>",
+            ).join("") +
+            "</details>"
+          : "暂无馆藏评论";
+      } catch (e) {
+        if ($("reviews")) $("reviews").textContent = e.message;
+      }
+    }
+    async function optionsFor() {
+      let f = selected,
+        id = ++serial;
+      dialog(
+        "版本与字幕",
+        '<div class="muted">' +
+          esc(f.Title) +
+          '</div><div id="versions"></div><div id="subs"></div><div class="row">' +
+          action("选择本地字幕", 'pick("sub","manual")') +
+          '<input id="manual" placeholder="或粘贴 HTTPS 字幕直链"></div>' +
+          field("seek", "本次从指定位置开始", "", "时:分:秒，如 00:12:30") +
+          '<div class="row">' +
+          action("保存并播放", "applyFilm(true)", "primary") +
+          action("只保存", "applyFilm(false)") +
+          "</div>" +
+          (db.Films.some((a) => a.Src === f.Src) ? action("从片库移除", "removeFilm()", "link danger") : ""),
+      );
+      const populate = (d) => {
+        let a = [
+          ["", "按偏好自动匹配"],
+          ["-", "交给 PotPlayer"],
+        ];
+        for (const s of d.Subs || []) {
+          let n = s.split(/[\\/]/).pop();
+          try {
+            n = decodeURIComponent(n);
+          } catch {}
+          a.push([s, n]);
+        }
+        if (f.Sub && !a.some(([k]) => k === f.Sub))
+          a.push([f.Sub, "已指定 · " + f.Sub.split(/[\\/]/).pop().split("?")[0]]);
+        $("subs").innerHTML = choices("sub", "外挂字幕", a, f.Sub);
+        if (f.ID && d.Versions)
+          $("versions").innerHTML = choices(
+            "ver",
+            "片源版本" + (f.Local ? " · 当前优先播放本地副本" : ""),
+            [
+              ["", "自动选择"],
+              ...d.Versions.map((v) => [
+                v.URL,
+                [v.Height ? v.Height + "p" : "", mb(v.Size), v.Name].filter(Boolean).join(" · "),
+              ]),
+            ],
+            f.Selected,
+          );
+      };
+      populate({});
+      try {
+        const d = await api("detail", { Film: f });
+        if (id === serial && box.open && $("subs")) {
+          const before = $("sub").value;
+          populate(d);
+          $("sub").value = before;
+        }
+      } catch (e) {
+        if ($("subs")) say(e.message);
+      }
+    }
+    async function applyFilm(now) {
+      const time = $("seek").value.trim();
+      if (time && !/^\d{2}:[0-5]\d:[0-5]\d$/.test(time)) throw Error("时间应为 00:00:00 格式");
+      const sub = $("manual").value.trim() || $("sub").value;
+      selected = await api("sub", { Film: selected, Text: sub });
+      if ($("ver") && $("ver").value !== (selected.Selected || ""))
+        selected = await api("version", { Film: selected, Text: $("ver").value });
+      closeBox();
+      await refresh();
+      if (now) play(selected, time);
+      else say("已记住这部影片的选择");
+    }
+    async function removeFilm() {
+      const s = await api("remove", { Text: selected.Src });
+      selected = null;
+      closeBox();
+      await refresh();
+      say(s);
+    }
+    async function download() {
+      say(await api("download", { Film: selected }));
+      await poll();
+      view(3);
+    }
+    function renderJobs() {
+      $("list").innerHTML =
+        jobs
+          .map(
+            (j, i) =>
+              '<div class="item"><div class="grow"><b>' +
+              esc(j.Title) +
+              '</b><div class="muted">' +
+              esc(j.Note || { running: "下载中", done: "已下载" }[j.Status]) +
+              "　" +
+              mb(j.Done) +
+              (j.Total > 0 ? " / " + mb(j.Total) : "") +
+              "</div>" +
+              (j.Status === "running"
+                ? "<progress " +
+                  (j.Total > 0 ? 'value="' + j.Done + '" max="' + j.Total + '"' : "") +
+                  "></progress>"
+                : "") +
+              "</div>" +
+              (j.Status === "running"
+                ? action("取消", "cancelJob(" + i + ")")
+                : action("查看影片", "jobView(" + i + ")")) +
+              "</div>",
+          )
+          .join("") || '<div class="empty">本次还没有下载。已完成的影片保存在片库中。</div>';
+    }
+    function jobView(i) {
+      const f = db.Films.find((f) => f.Src === jobs[i].Src);
+      if (f) {
+        focusOn(f);
+        view(1);
+      } else say("该条目已移出片库");
+    }
+    async function cancelJob(i) {
+      await api("cancel", { Text: jobs[i].Src });
+      poll();
+    }
+    async function poll() {
+      const before = jobs.filter((j) => j.Status === "running").length;
+      jobs = await api("jobs");
+      if (before !== jobs.filter((j) => j.Status === "running").length) await refresh();
+      else if (tab === 3 && !searching) renderJobs();
+    }
+    setInterval(() => {
+      if (jobs.some((j) => j.Status === "running") || tab === 3) poll();
+    }, 1300);
+    setInterval(() => api("ping"), 30000);
+    document.addEventListener("keydown", (e) => {
+      if (!box.open && e.key === "/" && e.target.tagName !== "INPUT") {
+        e.preventDefault();
+        $("q").focus();
+      }
+    });
+    window.addEventListener("focus", () => {
+      if (!box.open) refresh();
+    });
+    refresh().then(poll);
+  </script>
+</html>
